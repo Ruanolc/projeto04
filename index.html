@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Minha Pagina Interativa</title>
+    <style> 
+
+    body { font-family: Arial, sans-serif; text-align: center; margin: 50px;}
+    button { padding: 10px 20px; margin: 10px; font-size: 16px;}
+    .destaque { color: rgb(255, 0, 98); font-weight: bold;}
+    </style>
+</head>
+<body>
+    <h1 id="tituloprincipal">Bem-vindo à Aula de javascript!</h1>
+<p id="mensagem"> clique nos botões para ver a magica
+     acontecer</p>
+
+     <button onclick="mudarTitulo()">mudar Titulo</button>
+     <button onclick="mudarcor()">Mudar Cor</button>
+     <button onclick="mostraalerta()">----</button>
+     <button onclick="adicionarTexto()">Adicionar texto</button>
+     <button onclick="reiniciar()">Reiniciar Tudo</button>
+     <div id="areatexto"></div>
+     
+    <script>
+    //Função 1: Mudar o titulo 
+    function mudarTitulo() { 
+
+        document.getElementById("tituloprincipal").textContent = "JavaScript é incrível!"; 
+
+    }    
+
+    //Função 2: Mudar a cor do titulo 
+    function mudarcor() { 
+        let titulo = document.getElementById("tituloprincipal");
+        titulo.style.color ="red"; 
+        titulo.classList.add("destaque");
+    }
+    
+    //Função 3: Mostrar alerta personalizado 
+    function mostraalerta() { 
+        let nome = prompt("Qual é o seu nome?"); 
+        if (nome) { 
+            alert ("Prazer em conhecê-lo, "+nome+ "!"); 
+        }
+    }
+    //função 4:Adicionar texto dinâmico
+    function adicionarTexto(){
+      let area = document.getElementeByld("areaTexto");
+    area.innerHTML +="<p>Novo parágrafo adicionado em:" + new
+        date().toLocaleTimeString()+"</p>";
+        }
+
+
+    
+
+    //Função 5: Reiniciar tudo 
+    function reiniciar(){
+      location.reload();// Recarrega a pagin
+     }
+
+    //Bônus:Executar automaticamente quando a pagina carrega
+    window.unload =function(){
+    console.log("Pàgina  carregada com sucesso!");
+    document.getElementByld("mensagem").textContent = "pagina carregada! Experimente os botões.";
+
+
+
+
+    }
+
+     console.log("pagina carregada!");  
+      
+
+    </script>
+    
+</body>
+</html>
